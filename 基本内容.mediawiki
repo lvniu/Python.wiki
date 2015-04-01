@@ -43,3 +43,8 @@ TypeError: 'str' object does not support item assignment<br>
 >>> "x" + hello[1:]<br>
 'xhis is a test\nfor string.'<br>
 退化的切片索引被处理的很优美：过大的索引代替为字符串大小，下界比上界大的返回空字符串。索引可以是负数，计数从右边开始。<br>
+
+3. unicode编码
+可以通过encode()函数将Unicode编码的字符串转化为其他编码格式。可以通过uncode()函数将其他编码格式的字符串转换为Unicode格式的字符串。
+
+
