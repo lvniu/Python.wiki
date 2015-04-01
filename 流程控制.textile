@@ -1,2 +1,6 @@
-1、if elif else
-2、for类似于PHP中的for循环，依据任意序列（链表或字符串）中的子项，按它们在序列中的顺序来进行迭代。
+1. if elif else
+2. for类似于PHP中的for循环，依据任意序列（链表或字符串）中的子项，按它们在序列中的顺序来进行迭代。
+3. range()
+4. list()是与for()并列的迭代函数：
+<pre><code>>>> list(range(5))
+[0, 1, 2, 3, 4]</code></pre>
