@@ -1,5 +1,9 @@
 1. Python3和Python2中print的区别：
-Python2中使用print，而Python3中使用print()。
+Python2中使用print，而Python3中使用print()。<br>
+print 可以同时输出多个表达式，中间用逗号隔开：
+>>> i = 123
+>>> print('The value of i is', i)
+The value of i is 123
 2. 执行Python脚本，在脚本文件中添加一行指令，制定文件和模式:
 `#! /usr/bin/env python`
 3. 源程序编码：
