@@ -4,3 +4,21 @@
 4. list()是与for()并列的迭代函数：
 <pre><code>>>> list(range(5))
 [0, 1, 2, 3, 4]</code></pre>
+5. break 语句用于跳出最近的一级 for 或 while 循环。continue 语句表示循环继续执行下一次迭代。
+循环可以有一个 else 子句；它在循环迭代完整个列表（对于 for ）或执行条件为 false （对于 while ）时执行，但循环被 break 中止的情况下不会执行
+<pre><code>>>> for n in range(2, 10):
+...   for x in range(2, n):
+...     if n % x ==0:
+...       print(n, 'equals', x, '*', n//x)
+...       break
+...   else:
+...     print(n, 'is a prime number')
+... 
+2 is a prime number
+3 is a prime number
+4 equals 2 * 2
+5 is a prime number
+6 equals 2 * 3
+7 is a prime number
+8 equals 2 * 4
+9 equals 3 * 3</code></pre>
