@@ -121,3 +121,35 @@ dict() 构造函数可以直接从 key-value 对中创建字典:
 如果关键字都是简单的字符串，有时通过关键字参数指定 key-value 对更为方便:  
 <pre><code>>>> dict(jack=123, rose = 456, guido = 789)
 {'guido': 789, 'rose': 456, 'jack': 123}</code></pre>  
+9. 循环技巧  
+在字典中循环时，关键字和对应的值可以使用 iteritems() 方法同时解读出来：  
+<pre><code>>>> tel = {'jack': 123, 'rose': 456, 'guido': 789}
+>>> for k, v in tel.items():
+...     print(k, v)
+... 
+guido 789
+jack 123
+rose 456</code></pre>  
+在序列中循环时，索引位置和对应值可以使用 enumerate() 函数同时得到：  
+<pre><code>>>> for i, v in enumerate(['abc', 'def', 'ghi']):
+...     print(i, v)
+... 
+0 abc
+1 def
+2 ghi</code></pre>  
+同时循环两个或更多的序列，可以使用 zip() 整体打包：  
+<pre><code>>>> name = ['jack', 'rose', 'guido'] 
+>>> telephone = [123, 456, 789]      
+>>> for n, t in zip(name, telephone):
+...     print('{0}: {1}'.format(n, t))
+... 
+jack: 123
+rose: 456
+guido: 789</code></pre>  
+需要逆向循环序列的话，先正向定位序列，然后调用 reversed() 函数，要按排序后的顺序循环序列的话，使用 sorted() 函数    
+10. 深入条件控制  
+while 和 if 语句中使用的条件不仅可以使用比较，而且可以包含任意的操作。  
+比较操作符 in 和 not in 审核值是否在一个区间之内。操作符 is 和 is not 比较两个对象是否相同；这只和诸如链表这样的可变对象有关。所有的比较操作符具有相同的优先级，低于所有的数值操作。  
+比较操作可以传递。例如 a < b == c 审核是否 a 小于 b 并且 b 等于 c 。  
+比较操作可以通过逻辑操作符 and 和 or 组合，比较的结果可以用 not 来取反义。这些操作符的优先级又低于比较操作符，在它们之中，not 具有最高的优先级， or 优先级最低，所以 A and not B or C 等于 (A and (notB)) or C 。当然，括号也可以用于比较表达式。  
+逻辑操作符 and 和 or 也称作 短路操作符 ：它们的参数从左向右解析，一旦结果可以确定就停止。作用于一个普通的非逻辑值时，短路操作符的返回值通常是最后一个变量。  
