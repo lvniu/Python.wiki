@@ -37,3 +37,40 @@ def fib2(n):    #write Fibonacci series up to n
 出于性能考虑，每个模块在每个解释器会话中只导入一遍。因此，如果你修改了你的模块，需要重启解释器——或者，如果你就是想交互式的测试这么一个模块，可以用 reload() 重新加载，例如 reload(modulename) 。  
 3. 模块的搜索路径  
 解释器先在当前目录中搜索名为 spam.py 的文件。如果没有找到的话，接着会到 sys.path 变量中给出的目录列表中查找。  
+4. 标准模块  
+Python 带有一个标准模块库，并发布有独立的文档，名为 Python 库参考手册。有一些模块内置于解释器之中，这些操作的访问接口不是语言内核的一部分，但是已经内置于解释器了。  
+有一个具体的模块值得注意： sys ，这个模块内置于所有的 Python 解释器。  
+变量 sys.path 是解释器模块搜索路径的字符串列表。它由环境变量 PYTHONPATH 初始化，如果没有设定 PYTHONPATH ，就由内置的默认值初始化。  
+5. dir()函数  
+内置函数 dir() 用于按模块名搜索模块定义，它返回一个字符串类型的存储列表:  
+<pre><code>>>> import fibo, sys
+>>> dir(fibo)
+['__builtins__', '__cached__', '__doc__', '__file__', '__loader__', '__name__', '__package__', '__spec__', 'fib', 'fib2']
+>>> dir(sys)
+['__displayhook__', '__doc__', '__excepthook__', '__interactivehook__', '__loader__', '__name__', '__package__', '__spec__', '__stderr__', '__stdin__', '__stdout__', '_clear_type_cache', '_current_frames', '_debugmallocstats', '_getframe', '_home', '_mercurial', '_xoptions', 'abiflags', 'api_version', 'argv', 'base_exec_prefix', 'base_prefix', 'builtin_module_names', 'byteorder', 'call_tracing', 'callstats', 'copyright', 'displayhook', 'dont_write_bytecode', 'exc_info', 'excepthook', 'exec_prefix', 'executable', 'exit', 'flags', 'float_info', 'float_repr_style', 'getallocatedblocks', 'getcheckinterval', 'getdefaultencoding', 'getdlopenflags', 'getfilesystemencoding', 'getprofile', 'getrecursionlimit', 'getrefcount', 'getsizeof', 'getswitchinterval', 'gettrace', 'hash_info', 'hexversion', 'implementation', 'int_info', 'intern', 'last_traceback', 'last_type', 'last_value', 'maxsize', 'maxunicode', 'meta_path', 'modules', 'path', 'path_hooks', 'path_importer_cache', 'platform', 'prefix', 'ps1', 'ps2', 'setcheckinterval', 'setdlopenflags', 'setprofile', 'setrecursionlimit', 'setswitchinterval', 'settrace', 'stderr', 'stdin', 'stdout', 'thread_info', 'version', 'version_info', 'warnoptions']</code></pre>  
+无参数调用时， dir() 函数返回当前定义的命名:  
+<pre><code>>>> a = [1, 2, 3]
+>>> import fibo 
+>>> fib = fibo.fib
+>>> dir()
+['__builtins__', '__doc__', '__loader__', '__name__', '__package__', '__spec__', 'a', 'fib', 'fibo', 'sys']</code></pre>  
+注意该列表列出了所有类型的名称：变量，模块，函数，等等。dir() 不会列出内置函数和变量名。如果你想列出这些内容，它们在标准模块 __builtin__ 中定义    
+<pre><code>>>> import builtins
+>>> dir(builtins)</code></pre>  
+6. 包  
+包通常是使用用“圆点模块名”的结构化模块命名空间。例如，名为 A.B 的模块表示了名为 A 的包中名为 B 的子模块。正如同用模块来保存不同的模块架构可以避免全局变量之间的相互冲突，使用圆点模块名保存像 NumPy 或 Python Imaging Library 之类的不同类库架构可以避免模块之间的命名冲突。  
+为了让 Python 将目录当做内容包，目录中必须包含 __init__.py 文件。 这是为了避免一个含有烂俗名字的目录无意中隐藏了稍后在模块搜索路径中出现的有效模块，比如 string 。 最简单的情况下，只需要一个空的 __init__.py 文件即可。 当然它也可以执行包的初始化代码，或者定义稍后介绍的 __all__ 变量。  
+用户可以每次只导入包里的特定模块，例如：  
+import direct1.direct2.fibo  
+这样就导入了direct1.direct2.fibo子模块。它必需通过完整的名称来引用。例如：  
+ import direct1.direct2.fibo.fibo1()
+也有另外一种导入方式，例如：  
+from direct1.direct2 import fibo   
+引用方式为：  
+fibo.fibo1()  
+还有另一种变体用于直接导入函数或变量:  
+from direct1.direct2.fibo import fibo1()  
+这样就可以直接调用它的 fibo1() 函数    
+需要注意的是使用 from package import item 方式导入包时，这个子项（item）既可以是包中的一个子模块（或一个子包），也可以是包中定义的其它命名，像函数、类或变量。import 语句首先核对是否包中有这个子项，如果没有，它假定这是一个模块，并尝试加载它。如果没有找到它，会引发一个 ImportError 异常。  
+相反，使用类似 import item.subitem.subsubitem 这样的语法时，这些子项必须是包，最后的子项可以是包或模块，但不能是前面子项中定义的类、函数或变量。  
+因为主模块的名字总是 "__main__" ，Python 应用程序的主模块应该总是用绝对导入。  
