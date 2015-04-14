@@ -56,6 +56,8 @@ In global scope: global spam</code></pre>
 * python能够改变变量作用域的代码段是def、class、lamda.  
 * if/elif/else、try/except/finally、for/while 并不能涉及变量作用域的更改，也就是说他们的代码块中的变量，在外部也是可以访问的。  
 * 变量搜索路径是：本地变量->全局变量。  
+
+
 3、类对象  
 类对象支持两种操作：属性引用和实例化。  
 属性引用 使用和 Python 中所有的属性引用一样的标准语法：obj.name 。类对象创建后，类命名空间中所有的命名都是有效属性名。  
