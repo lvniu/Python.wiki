@@ -42,3 +42,19 @@ After nonlocal assignment: nonlocal spam
 After global assignment: nonlocal spam
 In global scope: global spam</code></pre>
 结果分析：local 赋值语句是无法改变 scope_test 的 spam 绑定。 nonlocal 赋值语句改变了 scope_test 的 spam 绑定，并且 global 赋值语句从模块级改变了 spam 绑定。也可以看到在 global 赋值语句之前对 spam 是没有预先绑定的。  
+2、类定义  
+类定义最简单的形式如下:  
+<pre><code>class ClassName:
+    <statement-1>
+    .
+    .
+    .
+    <statement-N></code></pre>
+类的定义就像函数定义（ def 语句），要先执行才能生效。进入类定义部分后，会创建出一个新的命名空间，作为局部作用域——因此，所有的赋值成为这个新命名空间的局部变量。特别是函数定义在此绑定了新的命名。  
+类定义完成时（正常退出），就创建了一个 类对象 。基本上它是对类定义创建的命名空间进行了一个包装。  
+3、类对象  
+类对象支持两种操作：属性引用和实例化。  
+属性引用 使用和 Python 中所有的属性引用一样的标准语法：obj.name 。类对象创建后，类命名空间中所有的命名都是有效属性名。  
+类的 实例化 使用函数符号。只要将类对象看作是一个返回新的类实例的无参数函数即可。例如：  
+<pre><code>x = MyClass()</code></pre>
+以上创建了一个新的类 实例 并将该对象赋给局部变量 x 。  
